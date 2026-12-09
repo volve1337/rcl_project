@@ -39,20 +39,22 @@ DEBUG = True
 ALLOWED_HOSTS = []
 
 
-# Application definition
-
+# Apps developed for the portal.
 INSTALLED_APPS = [
+    'students',
+    'teachers',
+]
+
+# Dependencies registered with Django for the portal and its admin.
+INSTALLED_APPS += [
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-
-    'students',
-    'teachers',
-    "crispy_forms",
-    "crispy_bootstrap5",
+    'crispy_forms',
+    'crispy_bootstrap5',
 ]
 
 MIDDLEWARE = [
