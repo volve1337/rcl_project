@@ -1,0 +1,35 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Information Systems Portal{% endblock %}
+{% block header_actions %}
+<nav class="portal-nav" aria-label="Directories">
+    <a href="{% url 'student_list' %}">Students</a>
+    <a href="{% url 'teacher_list' %}">Teachers</a>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="container portal-home">
+    <section class="portal-intro" aria-labelledby="portal-title">
+        <h1 id="portal-title">Information<br>Systems Portal</h1>
+        <p class="page-description">Choose which records you want to manage.</p>
+    </section>
+
+    <section class="portal-options" aria-label="Choose a management system">
+        <a class="portal-option" href="{% url 'student_list' %}">
+            <div>
+                <h2>Students</h2>
+                <p>Manage student records</p>
+            </div>
+            <span class="portal-arrow" aria-hidden="true">&nearr;</span>
+        </a>
+        <a class="portal-option" href="{% url 'teacher_list' %}">
+            <div>
+                <h2>Teachers</h2>
+                <p>Manage teacher records</p>
+            </div>
+            <span class="portal-arrow" aria-hidden="true">&nearr;</span>
+        </a>
+    </section>
+</div>
+{% endblock %}
