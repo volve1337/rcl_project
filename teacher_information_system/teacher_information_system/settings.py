@@ -20,11 +20,18 @@ if str(STUDENT_PROJECT_DIR) not in sys.path:
     sys.path.insert(0, str(STUDENT_PROJECT_DIR))
 
 
+try:
+    from student_information_system.local_credentials import DB_PASSWORD, TEACHER_DB_PASSWORD
+except ModuleNotFoundError as error:
+    if error.name != "student_information_system.local_credentials":
+        raise
+    DB_PASSWORD = TEACHER_DB_PASSWORD = ""
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-$=3feo2-chlb22&((+=lm0%dnz2tgs_#q$(f%uu+=1$)1*%ngp'
+SECRET_KEY = 'django-insecure-local-development-only'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -93,7 +100,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': os.environ.get('DB_NAME', 'student_information_db'),
         'USER': os.environ.get('DB_USER', 'django_user'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', 'password123'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', DB_PASSWORD),
         'HOST': os.environ.get('DB_HOST', 'localhost'),
         'PORT': os.environ.get('DB_PORT', '5432'),
     }
@@ -103,7 +110,7 @@ DATABASES['teachers'] = {
     'ENGINE': 'django.db.backends.postgresql',
     'NAME': os.environ.get('TEACHER_DB_NAME', 'teacher_information_db'),
     'USER': os.environ.get('TEACHER_DB_USER', 'django_users'),
-    'PASSWORD': os.environ.get('TEACHER_DB_PASSWORD', 'password12345'),
+    'PASSWORD': os.environ.get('TEACHER_DB_PASSWORD', TEACHER_DB_PASSWORD),
     'HOST': os.environ.get('TEACHER_DB_HOST', 'localhost'),
     'PORT': os.environ.get('TEACHER_DB_PORT', '5432'),
 }

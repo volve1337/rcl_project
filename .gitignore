@@ -1,0 +1,9 @@
+/venv/
+/.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+.env
+.env.*
+/student_information_system/student_information_system/local_credentials.py
+/student_information_system/staticfiles/
