@@ -1,6 +1,4 @@
 Django==6.1.4
-crispy-bootstrap5==2026.9
-django-crispy-forms==2.7
 dj-database-url==3.1.2
 gunicorn==27.0.1; sys_platform != 'win32'
 psycopg[binary]==3.3.10

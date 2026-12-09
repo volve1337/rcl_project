@@ -10,14 +10,10 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 import os
-import sys
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-TEACHER_APP_DIR = BASE_DIR.parent / 'teacher_information_system'
-if str(TEACHER_APP_DIR) not in sys.path:
-    sys.path.insert(0, str(TEACHER_APP_DIR))
 
 
 try:
@@ -39,22 +35,17 @@ DEBUG = True
 ALLOWED_HOSTS = []
 
 
-# Apps developed for the portal.
 INSTALLED_APPS = [
-    'students',
-    'teachers',
-]
+    'student_information_system.students.apps.StudentsConfig',
+    'student_information_system.teachers.apps.TeachersConfig',
 
-# Dependencies registered with Django for the portal and its admin.
-INSTALLED_APPS += [
+    # Django components used by the portal and its admin.
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'crispy_forms',
-    'crispy_bootstrap5',
 ]
 
 MIDDLEWARE = [
@@ -164,7 +155,3 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
-
-CRISPY_ALLOWED_TEMPLATE_PACKS = 'bootstrap5'
-
-CRISPY_TEMPLATE_PACK = 'bootstrap5'

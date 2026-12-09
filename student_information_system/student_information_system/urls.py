@@ -22,6 +22,6 @@ from django.views.generic import TemplateView
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', login_not_required(TemplateView.as_view(template_name='students/portal_home.html')), name='portal_home'),
-    path('students/', include('students.urls')),
-    path('teachers/', include('teachers.urls')),
+    path('students/', include('student_information_system.students.urls')),
+    path('teachers/', include('student_information_system.teachers.urls')),
 ]
